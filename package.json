@@ -1,0 +1,21 @@
+{
+  "name": "yagoutpay-node",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node src/server.js",
+  "build-sdk": "node scripts/copy-sdk.js",
+  "zip-sdk": "powershell -NoProfile -Command \"if(Test-Path -Path ./dist) { Remove-Item -Recurse -Force ./dist } ; New-Item -ItemType Directory -Path ./dist | Out-Null ; Compress-Archive -Path ./lib/*,README.md,package.json -DestinationPath ./dist/yagoutpay-sdk-$env:npm_package_version.zip\"",
+  "prepare-sdk": "npm run build-sdk && npm run zip-sdk",
+  "build-sdk-full": "node scripts/copy-sdk-full.js",
+  "zip-sdk-full": "powershell -NoProfile -Command \"if(Test-Path -Path ./dist) { Remove-Item -Recurse -Force ./dist } ; New-Item -ItemType Directory -Path ./dist | Out-Null ; Compress-Archive -Path ./lib-full/*,README.md,package.json -DestinationPath ./dist/yagoutpay-sdk-full-$env:npm_package_version.zip\"",
+  "prepare-sdk-full": "npm run build-sdk-full && npm run zip-sdk-full"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+  "express": "^4.19.2",
+  "node-fetch": "^2.7.0"
+  }
+}

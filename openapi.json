@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "YagoutPay Demo API", "version": "1.0.0", "description": "Demo endpoints for Hosted/API and Payment Link flows" },
+  "servers": [ { "url": "http://localhost:3000", "description": "Local" } ],
+  "paths": {
+    "/api/payment-links": {
+      "post": {
+        "summary": "Create dynamic payment link",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": {
+            "amount": { "type": "number" },
+            "customer_email": { "type": "string" },
+            "mobile_no": { "type": "string" },
+            "first_name": { "type": "string" },
+            "last_name": { "type": "string" },
+            "product": { "type": "string" },
+            "expiry_date": { "type": "string", "format": "date" }
+          }, "required": ["amount"] } } }
+        },
+        "responses": { "200": { "description": "Created (or attempted)" }, "400": { "description": "Validation / upstream error" } }
+      }
+    },
+    "/api/payment-links/static": {
+      "post": { "summary": "Create static payment link (fixed product)", "responses": { "200": { "description": "Created (or attempted)" } } }
+    },
+    "/api/payment-links/static/minimal": {
+      "post": { "summary": "Minimal static payment link (debug pruning)", "responses": { "200": { "description": "OK" } } }
+    }
+  }
+}
